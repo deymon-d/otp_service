@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.postgresql:postgresql:42.6.0'
+    implementation 'com.auth0:java-jwt:4.4.0'
+    implementation 'org.mindrot:jbcrypt:0.4'
+    implementation 'org.eclipse.angus:angus-mail:2.0.5'
+    implementation 'org.jsmpp:jsmpp:3.0.1'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2'
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'ch.qos.logback:logback-classic:1.4.11'
+    implementation 'ch.qos.logback:logback-core:1.4.11'
+    implementation 'org.slf4j:jul-to-slf4j:2.0.9'
+}
+
+application {
+    mainClass = 'otp_service.Main'
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'otp_service.Main'
+    }
+    from {
+        configurations.runtimeClasspath.collect { 
+            it.isDirectory() ? it : zipTree(it) 
+        }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+java {
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
